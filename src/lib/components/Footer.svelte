@@ -5,6 +5,7 @@
 	import { SIDE_PROJECTS, CONTACT_EMAIL, SOCIALS, REPORT_URL, VETCREW_SITE } from '$lib/config';
 	import { siblingUrl } from '$lib/siblings';
 	import { settings } from '$lib/services/settings.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
 	import { beaconRuns, twin, type TwinSighting } from '$lib/utils/twinActions.svelte';
 
@@ -88,6 +89,7 @@
 				href={REPORT_URL}
 				target="_blank"
 				rel="noopener noreferrer"
+				onclick={(e) => standMode.handleContactClick(e)}
 				data-testid="footer-report-link"
 			>
 				<Icon name="telegram" size="1.25rem" />

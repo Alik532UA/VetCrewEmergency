@@ -9,6 +9,7 @@
 	import { untrack } from 'svelte';
 	import { beaconRuns, twinActions } from '$lib/utils/twinActions.svelte';
 	import { settings } from '$lib/services/settings.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 
 	/**
 	 * One element in two shapes: a row of tabs across the bar, and the panel the burger
@@ -99,6 +100,7 @@
 			href={REPORT_URL}
 			target="_blank"
 			rel="noopener noreferrer"
+			onclick={(e) => standMode.handleContactClick(e)}
 			aria-label={t('hero.report')}
 			data-testid="header-write-btn"
 		>

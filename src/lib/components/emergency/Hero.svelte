@@ -5,6 +5,8 @@
 	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
 	import { beaconRuns, twin, type TwinSighting } from '$lib/utils/twinActions.svelte';
 	import { settings } from '$lib/services/settings.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
+	import HeroQrButton from '$lib/components/emergency/HeroQrButton.svelte';
 
 	/**
 	 * Коли ця пара світить.
@@ -80,6 +82,7 @@
 					href={REPORT_URL}
 					target="_blank"
 					rel="noopener noreferrer"
+					onclick={(e) => standMode.handleContactClick(e)}
 					data-testid="hero-report-link"
 				>
 					<Icon name="telegram" size="1.25rem" />
@@ -88,6 +91,7 @@
 						<small>{t('hero.reportHint')}</small>
 					</span>
 				</a>
+				<HeroQrButton />
 			</div>
 
 			<p class="hero__pending">{t('hotline.placeholder')}</p>

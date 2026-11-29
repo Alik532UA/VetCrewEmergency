@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { settings } from '$lib/services/settings.svelte';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { beaconRuns } from '$lib/utils/twinActions.svelte';
 	import { HOTLINE, REPORT_URL } from '$lib/config';
+	import ContactIconSvg from './ContactIconSvg.svelte';
 
 	interface Props {
 		isExpanded?: boolean;
@@ -10,6 +12,11 @@
 
 	let { isExpanded = false, isShiftedUp = false }: Props = $props();
 	let isUk = $derived(settings.locale === 'uk');
+	const qrLabel = $derived(
+		isUk
+			? { icon: 'QR-код для телефона', sub: 'QR-код' }
+			: { icon: 'QR code for phone', sub: 'QR code' }
+	);
 	const lit = $derived(settings.beacons !== 'off');
 	const runs = $derived(beaconRuns(settings.beacons, 1));
 
@@ -47,35 +54,26 @@
 				rel={item.id === 'telegram' ? 'noopener noreferrer' : undefined}
 				class="link-item channel-{item.id}"
 				style="--brand-color: {item.brandColor};"
+				onclick={(e) => standMode.handleContactClick(e)}
 				aria-label={item.name}
 			>
-				<div class="icon-wrap">
-					<svg
-						class="contact-icon"
-						class:beacon-icon-a={lit && item.id === 'phone'}
-						class:beacon-icon-b={lit && item.id === 'telegram'}
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.8"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						{#if item.id === 'phone'}
-							<path
-								d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-							/>
-						{:else if item.id === 'telegram'}
-							<path d="m22 2-7 20-4-9-9-4Z" />
-							<path d="M22 2 11 13" />
-						{/if}
-					</svg>
-				</div>
+				<ContactIconSvg id={item.id as 'phone' | 'telegram'} {lit} />
 				<span class="link-sublabel">{item.sublabel}</span>
 				<span class="tooltip">{item.tooltip}</span>
 			</a>
 		{/each}
+		<button
+			type="button"
+			class="link-item channel-qr"
+			style="--brand-color: var(--color-accent);"
+			onclick={() => standMode.openModal()}
+			aria-label={qrLabel.icon}
+			data-testid="contact-qr-btn"
+		>
+			<ContactIconSvg id="qr" />
+			<span class="link-sublabel">{qrLabel.sub}</span>
+			<span class="tooltip">{qrLabel.icon}</span>
+		</button>
 	</nav>
 </div>
 
@@ -99,7 +97,7 @@
 
 	.contact-links {
 		display: grid;
-		grid-template-columns: repeat(2, 110px);
+		grid-template-columns: repeat(3, 100px);
 		justify-items: center;
 		align-items: center;
 		padding: 0.25rem 1rem;
@@ -108,7 +106,7 @@
 	}
 
 	.is-expanded .contact-links {
-		grid-template-columns: repeat(2, 160px);
+		grid-template-columns: repeat(3, 136px);
 	}
 
 	.link-item {
@@ -121,6 +119,11 @@
 		text-align: center;
 		text-decoration: none;
 		outline: none;
+		background: none;
+		border: none;
+		padding: 0;
+		font: inherit;
+		cursor: pointer;
 	}
 
 	.channel-phone {
@@ -131,68 +134,8 @@
 		--beacon-glow: color-mix(in srgb, var(--beacon-blue), transparent var(--beacon-fade));
 	}
 
-	.icon-wrap {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: #4a634e;
-		transition:
-			transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-			color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-
-	:global([data-theme='dark']) .icon-wrap {
-		color: #a3b8a6;
-	}
-
-	.beacon-icon-a {
-		animation-name: beacon-icon-a;
-		animation-duration: calc(var(--beacon-flash) * 92);
-		animation-timing-function: steps(1, end);
-		animation-iteration-count: var(--beacon-runs);
-	}
-
-	.beacon-icon-b {
-		animation-name: beacon-icon-b;
-		animation-duration: calc(var(--beacon-flash) * 92);
-		animation-timing-function: steps(1, end);
-		animation-iteration-count: var(--beacon-runs);
-	}
-
-	.contact-links:has(.link-item:hover) .contact-icon,
-	.contact-links:has(.link-item:focus-visible) .contact-icon {
-		animation-play-state: paused;
-	}
-
-	.link-item:hover .icon-wrap,
-	.link-item:focus-visible .icon-wrap {
-		transform: translateY(-4px) scale(1.14);
-	}
-
-	.link-item:hover .contact-icon,
-	.link-item:focus-visible .contact-icon {
-		color: var(--brand-color);
-		animation-play-state: paused;
-		filter: drop-shadow(0 0 1.5px var(--beacon-glow)) drop-shadow(0 0 6px var(--beacon-glow))
-			drop-shadow(0 0 14px var(--beacon-glow)) !important;
-	}
-
-	.contact-icon {
-		width: 44px;
-		height: 44px;
-		display: block;
-		transition:
-			width 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-			height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-			transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-			filter 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-			color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-		filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12));
-	}
-
-	.is-expanded .contact-icon {
-		width: 84px;
-		height: 84px;
+	.channel-qr {
+		--beacon-glow: color-mix(in srgb, var(--color-accent), transparent var(--beacon-fade));
 	}
 
 	.link-sublabel {
@@ -266,18 +209,14 @@
 			bottom: 2rem;
 		}
 		.contact-links {
-			grid-template-columns: repeat(2, 88px);
+			grid-template-columns: repeat(3, 82px);
 		}
 		.is-expanded .contact-links {
-			grid-template-columns: repeat(2, 120px);
+			grid-template-columns: repeat(3, 98px);
 		}
 		.link-item {
 			padding: 4px 2px;
 			container-type: inline-size;
-		}
-		.is-expanded .contact-icon {
-			width: 60px;
-			height: 60px;
 		}
 		.link-sublabel,
 		.is-expanded .link-sublabel {

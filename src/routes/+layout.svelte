@@ -18,6 +18,7 @@
 	import LogCopyButton from '$lib/components/LogCopyButton.svelte';
 	import ServiceGestures from '$lib/components/ServiceGestures.svelte';
 	import { viewMode } from '$lib/controllers/viewMode.svelte';
+	import QrContactHost from '$lib/components/ui/QrContactHost.svelte';
 	import Toast from '$lib/components/ui/Toast.svelte';
 	import PageScrollbar from '$lib/components/ui/PageScrollbar.svelte';
 	import Minimap from '$lib/components/ui/Minimap.svelte';
@@ -415,13 +416,12 @@
 	than inside the badge because in production the badge is not on screen until the `V`
 	run has already fired.
 -->
-<ServiceGestures /><LogCopyButton />
+<QrContactHost /><ServiceGestures /><LogCopyButton />
 
 <style>
 	.app-shell {
 		display: flex;
 		flex-direction: column;
-		min-height: 100dvh;
 		min-height: 100dvh;
 	}
 

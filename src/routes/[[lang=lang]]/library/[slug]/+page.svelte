@@ -3,6 +3,7 @@
 	import { localePath } from '$lib/utils/withBase';
 	import { findArticle } from '$lib/data/library';
 	import { REPORT_URL } from '$lib/config';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { settings } from '$lib/services/settings.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import PageMeta from '$lib/components/PageMeta.svelte';
@@ -120,6 +121,7 @@
 				href={REPORT_URL}
 				target="_blank"
 				rel="noopener noreferrer"
+				onclick={(e) => standMode.handleContactClick(e)}
 				data-testid="article-report-btn"
 			>
 				{t('red.cta')}

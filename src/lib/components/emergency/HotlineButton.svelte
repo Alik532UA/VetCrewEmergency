@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '$lib/i18n';
 	import { HOTLINE } from '$lib/config';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 
 	/**
@@ -43,6 +44,7 @@
 	class:hotline--beacon={beacon}
 	class:hotline--quiet={quiet}
 	href="tel:{HOTLINE.tel}"
+	onclick={(e) => standMode.handleContactClick(e)}
 	data-testid={testid ?? 'hotline-btn'}
 >
 	<Icon name="phone" size={compact ? '1.25rem' : '1.4rem'} />
