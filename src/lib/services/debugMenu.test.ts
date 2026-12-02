@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { debugMenu } from './debugMenu.svelte';
-import { viewMode } from '$lib/controllers/viewMode.svelte';
+import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
 
 describe('debugMenu service', () => {
 	beforeEach(() => {

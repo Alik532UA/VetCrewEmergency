@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Чи стоїть зараз на екрані інша копія пари «подзвонити / написати».

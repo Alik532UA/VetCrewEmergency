@@ -30,8 +30,8 @@ const PREFIX = 'vetcrewemergency_';
 const ORIGIN = 'https://alik532ua.github.io';
 const BASE = '/VetCrewEmergency';
 
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
-vi.mock('$app/paths', () => ({ base: BASE }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
+vi.mock('$app/paths', () => ({ resolve: (p: string) => `${BASE}/${p}` }));
 
 /** Minimal Web Storage — indexed, because the facade's `clear()` walks keys by index. */
 function makeStorage(seed: Record<string, string> = {}): Storage {

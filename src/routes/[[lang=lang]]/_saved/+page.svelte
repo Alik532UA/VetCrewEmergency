@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t, tPlural } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { LIBRARY } from '$lib/data/library';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
+	import { t, tPlural } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { LIBRARY } from '#lib/data/library/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
 
 	/**
 	 * Збережені поради.

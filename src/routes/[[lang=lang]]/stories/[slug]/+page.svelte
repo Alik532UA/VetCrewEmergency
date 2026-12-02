@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
 
 	/**
 	 * Сторінка історії.

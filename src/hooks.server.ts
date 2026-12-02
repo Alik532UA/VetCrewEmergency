@@ -1,6 +1,6 @@
-import { base } from '$app/paths';
-import { HTML_LANG, splitLocale } from '$lib/i18n/locales';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { resolve as resolvePath } from '$app/paths';
+import { HTML_LANG, splitLocale } from '#lib/i18n/locales.ts';
 
 /**
  * Writes the real language into `<html lang>`.
@@ -11,6 +11,7 @@ import type { Handle } from '@sveltejs/kit';
  * `lang="en"` to the crawler and to a screen reader on first paint.
  */
 export const handle: Handle = ({ event, resolve }) => {
+	const base = resolvePath('').replace(/\/$/, '');
 	const pathname =
 		base && event.url.pathname.startsWith(base)
 			? event.url.pathname.slice(base.length)

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import config from '../svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
 
 /**
  * SECURITY-v8 § 6.3.1 — хеш інлайн-скрипта береться з тексту, нормалізованого до
@@ -56,7 +56,12 @@ const asBrowserSees = (text: string) => text.replace(/\r\n/g, '\n').replace(/\r/
 
 const sha256 = (text: string) => `sha256-${createHash('sha256').update(text).digest('base64')}`;
 
-const scriptSrc = (config.kit?.csp?.directives?.['script-src'] ?? []) as readonly string[];
+const loaded = await loadConfig('./', { traverse: false });
+const loadedConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as { csp?: { directives?: Record<string, readonly string[]> } })
+		: undefined;
+const scriptSrc = loadedConfig?.csp?.directives?.['script-src'] ?? [];
 const hashesInPolicy = scriptSrc.filter((value) => value.startsWith('sha256-'));
 
 describe('хеші інлайн-скриптів у CSP (SECURITY-v8 § 6.3.1)', () => {

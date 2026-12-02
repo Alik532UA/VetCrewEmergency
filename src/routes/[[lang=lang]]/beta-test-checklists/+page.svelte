@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { page } from '$app/state';
-	import BetaLevel from '$lib/components/beta/BetaLevel.svelte';
-	import { betaProgress } from '$lib/controllers/betaProgress.svelte';
-	import { BETA_TABS } from '$lib/data/beta/tabs';
-	import type { Coverage } from '$lib/data/beta/types';
-	import { BETA_UI, pick } from '$lib/data/beta/ui';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import { copyText } from '$lib/utils/copyText';
-	import { localePath } from '$lib/utils/withBase';
+	import BetaLevel from '#lib/components/beta/BetaLevel.svelte';
+	import { betaProgress } from '#lib/controllers/betaProgress.svelte.ts';
+	import { BETA_TABS } from '#lib/data/beta/tabs.ts';
+	import type { Coverage } from '#lib/data/beta/types.ts';
+	import { BETA_UI, pick } from '#lib/data/beta/ui.ts';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import { copyText } from '#lib/utils/copyText.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
 
 	/** Ukrainian for a Ukrainian reader, English for everyone else — see ui.ts. */
 	const locale = $derived(page.data.locale as string);
@@ -179,7 +179,7 @@
 			посилань», який поповнити забувають.
 		-->
 		{#if screens.length > 0}
-			<p class="beta__screens" data-sveltekit-preload-data="off">
+			<p class="beta__screens" data-sveltekit-preload-data="false">
 				<span>{pick(BETA_UI.screens, locale)}</span>
 				{#each screens as route (route)}
 					<a

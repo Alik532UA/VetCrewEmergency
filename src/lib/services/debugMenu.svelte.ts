@@ -1,4 +1,4 @@
-import { viewMode } from '$lib/controllers/viewMode.svelte';
+import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
 
 /**
  * Керування станом відкриття debug меню:

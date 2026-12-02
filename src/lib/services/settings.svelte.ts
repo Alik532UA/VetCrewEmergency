@@ -1,9 +1,9 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { untrack } from 'svelte';
-import { storage } from '$lib/services/storage';
-import { logService } from '$lib/services/logService.svelte';
+import { storage } from '#lib/services/storage.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
-import { DEFAULT_LOCALE, isLocale, type Locale } from '$lib/i18n/locales';
+import { DEFAULT_LOCALE, isLocale, type Locale } from '#lib/i18n/locales.ts';
 
 export type Theme = 'dark' | 'light';
 export type SiteStyle = 'modern' | 'minimal' | 'playful';

@@ -1,15 +1,15 @@
 <script lang="ts">
-	import HeaderControls from '$lib/components/header/HeaderControls.svelte';
-	import HeaderMenuFooter from '$lib/components/header/HeaderMenuFooter.svelte';
-	import HeaderNavLinks from '$lib/components/header/HeaderNavLinks.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { t } from '$lib/i18n';
-	import { REPORT_URL } from '$lib/config';
+	import HeaderControls from '#lib/components/header/HeaderControls.svelte';
+	import HeaderMenuFooter from '#lib/components/header/HeaderMenuFooter.svelte';
+	import HeaderNavLinks from '#lib/components/header/HeaderNavLinks.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { REPORT_URL } from '#lib/config.ts';
 	import { untrack } from 'svelte';
-	import { beaconRuns, twinActions } from '$lib/utils/twinActions.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
+	import { beaconRuns, twinActions } from '#lib/utils/twinActions.svelte.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
 
 	/**
 	 * One element in two shapes: a row of tabs across the bar, and the panel the burger

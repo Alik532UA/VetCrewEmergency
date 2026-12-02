@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { LIBRARY } from '$lib/data/library';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import Hero from '$lib/components/emergency/Hero.svelte';
-	import SectionHead from '$lib/components/emergency/SectionHead.svelte';
-	import WhenToCall from '$lib/components/emergency/WhenToCall.svelte';
-	import StepCircles from '$lib/components/emergency/StepCircles.svelte';
-	import AboutPanel from '$lib/components/emergency/AboutPanel.svelte';
-	import HelpChain from '$lib/components/emergency/HelpChain.svelte';
-	import SpeciesRow from '$lib/components/emergency/SpeciesRow.svelte';
-	import StoriesStrip from '$lib/components/emergency/StoriesStrip.svelte';
-	import DirectionCards from '$lib/components/emergency/DirectionCards.svelte';
-	import SupportPanel from '$lib/components/emergency/SupportPanel.svelte';
-	import EmergencyStub from '$lib/components/emergency/EmergencyStub.svelte';
-	import { viewMode } from '$lib/controllers/viewMode.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { LIBRARY } from '#lib/data/library/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import Hero from '#lib/components/emergency/Hero.svelte';
+	import SectionHead from '#lib/components/emergency/SectionHead.svelte';
+	import WhenToCall from '#lib/components/emergency/WhenToCall.svelte';
+	import StepCircles from '#lib/components/emergency/StepCircles.svelte';
+	import AboutPanel from '#lib/components/emergency/AboutPanel.svelte';
+	import HelpChain from '#lib/components/emergency/HelpChain.svelte';
+	import SpeciesRow from '#lib/components/emergency/SpeciesRow.svelte';
+	import StoriesStrip from '#lib/components/emergency/StoriesStrip.svelte';
+	import DirectionCards from '#lib/components/emergency/DirectionCards.svelte';
+	import SupportPanel from '#lib/components/emergency/SupportPanel.svelte';
+	import EmergencyStub from '#lib/components/emergency/EmergencyStub.svelte';
+	import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
 
 	/**
 	 * Головна — одна довга сторінка з дев'яти розділів, у порядку зі

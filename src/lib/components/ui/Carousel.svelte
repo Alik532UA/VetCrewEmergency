@@ -2,9 +2,9 @@
 	import { onMount, tick } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import Icon from './Icon.svelte';
-	import { copiesNeeded, rebaseBefore, wrapOffset } from '$lib/utils/carouselLoop';
-	import { untabbable } from '$lib/utils/untabbable';
-	import { t } from '$lib/i18n';
+	import { copiesNeeded, rebaseBefore, wrapOffset } from '#lib/utils/carouselLoop.ts';
+	import { untabbable } from '#lib/utils/untabbable.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
 		children: Snippet;

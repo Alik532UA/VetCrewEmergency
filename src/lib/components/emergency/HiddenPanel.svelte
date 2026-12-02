@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { settings } from '$lib/services/settings.svelte';
-	import { canFullscreen, toggleFullscreen, isFullscreenActive } from '$lib/services/fullscreen';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { canFullscreen, toggleFullscreen, isFullscreenActive } from '#lib/services/fullscreen.ts';
 	import HiddenPanelIcon from './HiddenPanelIcon.svelte';
 	import HiddenPanelTooltip from './HiddenPanelTooltip.svelte';
 

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { LIBRARY, findArticle } from '$lib/data/library';
-import { PREFIXED_LOCALES } from '$lib/i18n/locales';
+import { LIBRARY, findArticle } from '#lib/data/library/index.ts';
+import { PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 /**

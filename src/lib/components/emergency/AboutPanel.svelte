@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	interface Props {
 		/** `id` заголовка — на нього вказує `aria-labelledby` самого розділу. */

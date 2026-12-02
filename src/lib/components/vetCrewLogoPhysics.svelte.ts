@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import logoPaths from '../assets/logo-paths.json';
 
 export interface AnimTransform {

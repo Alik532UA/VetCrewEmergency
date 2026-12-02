@@ -1,7 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { loadConfig } from '@sveltejs/load-config';
 
-import config from '../svelte.config.js';
+const loaded = await loadConfig('./', { traverse: false });
+const config =
+	loaded && 'config' in loaded ? (loaded.config as { version?: { name?: string } }) : undefined;
 
 /**
  * Відкрита до деплою вкладка переживає деплой (VERSIONING-v9 § 4.5,
@@ -72,11 +76,18 @@ import config from '../svelte.config.js';
 
 describe('відкрита вкладка переживає деплой (§ 4.5)', () => {
 	it('штамп версії не прибитий до релізу — він має мінятися з кожною збіркою', () => {
+		const viteConfig = readFileSync('vite.config.ts', 'utf8');
 		expect(
-			config.kit?.version?.name,
+			viteConfig,
 			'задане `name` робить штамп сталим у межах релізу, і тоді updated.check() ' +
 				'каже «та сама версія» на чужих чанках — замість перезавантаження читач ' +
 				'бачить Internal Error'
-		).toBeUndefined();
+		).not.toMatch(/\bversion\s*:\s*\{[^}]*\bname\s*:/);
+		expect(
+			config?.version?.name,
+			'задане `name` робить штамп сталим у межах релізу, і тоді updated.check() ' +
+				'каже «та сама версія» на чужих чанках — замість перезавантаження читач ' +
+				'бачить Internal Error'
+		).toMatch(/^\d{13,}$/);
 	});
 });

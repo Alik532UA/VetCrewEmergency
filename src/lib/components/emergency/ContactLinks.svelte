@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { beaconRuns } from '$lib/utils/twinActions.svelte';
-	import { HOTLINE, REPORT_URL } from '$lib/config';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { beaconRuns } from '#lib/utils/twinActions.svelte.ts';
+	import { HOTLINE, REPORT_URL } from '#lib/config.ts';
 	import ContactIconSvg from './ContactIconSvg.svelte';
 
 	interface Props {

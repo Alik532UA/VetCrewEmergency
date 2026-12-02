@@ -1,13 +1,13 @@
 <script lang="ts">
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import { t } from '$lib/i18n';
-	import { withBase } from '$lib/utils/withBase';
-	import { SIDE_PROJECTS, CONTACT_EMAIL, SOCIALS, REPORT_URL, VETCREW_SITE } from '$lib/config';
-	import { siblingUrl } from '$lib/siblings';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
-	import { beaconRuns, twin, type TwinSighting } from '$lib/utils/twinActions.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { withBase } from '#lib/utils/withBase.ts';
+	import { SIDE_PROJECTS, CONTACT_EMAIL, SOCIALS, REPORT_URL, VETCREW_SITE } from '#lib/config.ts';
+	import { siblingUrl } from '#lib/siblings.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
+	import { beaconRuns, twin, type TwinSighting } from '#lib/utils/twinActions.svelte.ts';
 
 	/** Те саме, що в `Hero.svelte`: у тимчасовому режимі світить лише на екрані. */
 	let sighting = $state<TwinSighting>({ onScreen: false, times: 0 });
@@ -15,7 +15,7 @@
 		settings.beacons === 'always' || (settings.beacons === 'temporary' && sighting.onScreen)
 	);
 	const runs = $derived(beaconRuns(settings.beacons, sighting.times));
-	import { handleEmailClick } from '$lib/utils/emailAction';
+	import { handleEmailClick } from '#lib/utils/emailAction.ts';
 
 	/**
 	 * Підвал.

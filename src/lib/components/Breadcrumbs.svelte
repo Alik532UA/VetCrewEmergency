@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { localePath } from '$lib/utils/withBase';
-	import { t } from '$lib/i18n';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	interface Props {
 		items: { label: string; href?: string }[];

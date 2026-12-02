@@ -1,4 +1,4 @@
-import type { Locale } from '$lib/i18n/locales';
+import type { Locale } from '#lib/i18n/locales.ts';
 
 /** Двомовний рядок. Відповідність вимагає ТИП — окремого правила не треба. */
 export type Localized = Record<Locale, string>;

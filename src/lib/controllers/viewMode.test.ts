@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { viewMode, DEFAULT_VIEW_MODE } from './viewMode.svelte';
-import { storage } from '$lib/services/storage';
+import { storage } from '#lib/services/storage.ts';
 
 describe('viewMode controller (Presentation Stub & Gesture Switcher)', () => {
 	beforeEach(() => {

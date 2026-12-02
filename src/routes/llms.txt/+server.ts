@@ -1,7 +1,7 @@
-import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '$lib/config';
-import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from '$lib/i18n/locales';
-import { LIBRARY } from '$lib/data/library';
-import { STORIES } from '$lib/data/stories';
+import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '#lib/config.ts';
+import { DEFAULT_LOCALE, LOCALES, PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
+import { LIBRARY } from '#lib/data/library/index.ts';
+import { STORIES } from '#lib/data/stories.ts';
 
 /**
  * `llms.txt` — що це за сайт, для моделі, яка його читає.

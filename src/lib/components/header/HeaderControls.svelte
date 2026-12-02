@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { withBase, localePath } from '$lib/utils/withBase';
+	import { withBase, localePath } from '#lib/utils/withBase.ts';
 	import { page } from '$app/state';
-	import { base } from '$app/paths';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { t } from '$lib/i18n';
-	import { splitLocale } from '$lib/i18n/locales';
-	import { debugMenu } from '$lib/services/debugMenu.svelte';
+	import { resolve } from '$app/paths';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { splitLocale } from '#lib/i18n/locales.ts';
+	import { debugMenu } from '#lib/services/debugMenu.svelte.ts';
 	import {
 		settings,
 		type BeaconMode,
 		type Locale,
 		type SiteStyle,
 		type Theme
-	} from '$lib/services/settings.svelte';
+	} from '#lib/services/settings.svelte.ts';
 	import {
 		BEACON_OPTIONS,
 		LOCALE_OPTIONS,
@@ -23,8 +23,8 @@
 
 	/** Ключ прапорця вигляду — той самий перелік, що в `menuOptions`. */
 	type LookKey = (typeof LOOK_OPTIONS)[number]['key'];
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import DropdownMenu from '$lib/components/ui/DropdownMenu.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import DropdownMenu from '#lib/components/ui/DropdownMenu.svelte';
 
 	/**
 	 * The box a flag occupies, stated on the element as well as in CSS.
@@ -104,8 +104,9 @@
 		// nothing open falls through here, which is what lets it keep its usual meaning.
 		if (event.code === 'Escape' && debugMenu.portalOpen) debugMenu.closePortal();
 		else if (event.code === 'KeyT') settings.toggleTheme();
-		// `L` — вибір locale; окремого меню мов більше немає, мова живе в налаштуваннях.
-		else if (event.code === 'KeyL') debugMenu.togglePortal();
+		else if (event.code === 'KeyL')
+			// `L` — вибір locale; окремого меню мов більше немає, мова живе в налаштуваннях.
+			debugMenu.togglePortal();
 		else return;
 
 		event.preventDefault();
@@ -116,6 +117,7 @@
 	 * keeps their place instead of being dropped on the home page.
 	 */
 	function localeHref(locale: Locale): string {
+		const base = resolve('').replace(/\/$/, '');
 		const pathname =
 			base && page.url.pathname.startsWith(base)
 				? page.url.pathname.slice(base.length)

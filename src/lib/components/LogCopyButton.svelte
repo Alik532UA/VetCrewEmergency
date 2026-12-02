@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { logService } from '$lib/services/logService.svelte';
-	import { copyText } from '$lib/utils/copyText';
-	import { t } from '$lib/i18n';
-	import { isTypingTarget } from '$lib/services/keyboard';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { copyText } from '#lib/utils/copyText.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { isTypingTarget } from '#lib/services/keyboard.ts';
 	import { Check, Copy } from 'lucide-svelte';
 
 	let copied = $state(false);

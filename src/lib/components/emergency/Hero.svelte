@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { REPORT_URL } from '$lib/config';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
-	import { beaconRuns, twin, type TwinSighting } from '$lib/utils/twinActions.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import HeroQrButton from '$lib/components/emergency/HeroQrButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { REPORT_URL } from '#lib/config.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
+	import { beaconRuns, twin, type TwinSighting } from '#lib/utils/twinActions.svelte.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import HeroQrButton from '#lib/components/emergency/HeroQrButton.svelte';
 
 	/**
 	 * Коли ця пара світить.
@@ -21,7 +21,7 @@
 		settings.beacons === 'always' || (settings.beacons === 'temporary' && sighting.onScreen)
 	);
 	const runs = $derived(beaconRuns(settings.beacons, sighting.times));
-	import heroPhoto from '$lib/assets/hero/hero-fawn-v02.webp';
+	import heroPhoto from '#lib/assets/hero/hero-fawn-v02.webp';
 
 	/**
 	 * Перший екран: текст ліворуч, знімок праворуч до самого краю.

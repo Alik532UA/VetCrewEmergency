@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
-import { storage } from '$lib/services/storage';
-import { toast } from '$lib/controllers/toast.svelte';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
+import { toast } from '#lib/controllers/toast.svelte.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 export type ViewMode = 'portal' | 'stub';
 

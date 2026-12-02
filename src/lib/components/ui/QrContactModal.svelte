@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import QRCode from 'qrcode';
-	import { HOTLINE, REPORT_URL } from '$lib/config';
-	import { settings } from '$lib/services/settings.svelte';
-	import { getQrStrings } from '$lib/data/qrStrings';
-	import { buildQrTargetUrl } from '$lib/services/qrUrl';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { HOTLINE, REPORT_URL } from '#lib/config.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { getQrStrings } from '#lib/data/qrStrings.ts';
+	import { buildQrTargetUrl } from '#lib/services/qrUrl.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 	import StandModeSegmented from './StandModeSegmented.svelte';
 
 	/** Тривалість утримання (мс) на QR-коді для відкриття/закриття прихованого меню режиму. */

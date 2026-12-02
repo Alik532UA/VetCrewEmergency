@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
+
+import { StandModeState } from './standMode.svelte';
 
 function makeStorage(initial: Record<string, string> = {}): Storage {
 	const store = new Map<string, string>(Object.entries(initial));
@@ -39,7 +41,6 @@ describe('standMode service', () => {
 	let mockStorage: Storage;
 
 	beforeEach(() => {
-		vi.resetModules();
 		mockStorage = makeStorage();
 		vi.stubGlobal('localStorage', mockStorage);
 		stubViewport({ coarse: false, width: 1280 });
@@ -49,8 +50,8 @@ describe('standMode service', () => {
 		vi.unstubAllGlobals();
 	});
 
-	it('типовий режим adaptive: на ПК показує QR першим, на телефоні — прямі контакти', async () => {
-		const { standMode } = await import('./standMode.svelte');
+	it('типовий режим adaptive: на ПК показує QR першим, на телефоні — прямі контакти', () => {
+		const standMode = new StandModeState();
 		expect(standMode.mode).toBe('adaptive');
 		expect(standMode.enabled).toBe(true);
 
@@ -61,22 +62,21 @@ describe('standMode service', () => {
 		expect(standMode.enabled).toBe(false);
 	});
 
-	it('відновлює збережений режим зі сховища з префіксом vetcrewemergency_ (включно зі старими 1/0)', async () => {
+	it('відновлює збережений режим зі сховища з префіксом vetcrewemergency_ (включно зі старими 1/0)', () => {
 		vi.stubGlobal('localStorage', makeStorage({ vetcrewemergency_standMode: 'messengers' }));
-		const mod1 = await import('./standMode.svelte');
-		expect(mod1.standMode.mode).toBe('messengers');
-		expect(mod1.standMode.enabled).toBe(false);
+		const mod1 = new StandModeState();
+		expect(mod1.mode).toBe('messengers');
+		expect(mod1.enabled).toBe(false);
 
-		vi.resetModules();
 		vi.stubGlobal('localStorage', makeStorage({ vetcrewemergency_standMode: '1' }));
 		stubViewport({ coarse: true, width: 390 });
-		const mod2 = await import('./standMode.svelte');
-		expect(mod2.standMode.mode).toBe('qr');
-		expect(mod2.standMode.enabled).toBe(true);
+		const mod2 = new StandModeState();
+		expect(mod2.mode).toBe('qr');
+		expect(mod2.enabled).toBe(true);
 	});
 
-	it('applyParam підтримує messengers, adaptive, qr, 1, 0 та ігнорує невідомі значення', async () => {
-		const { standMode } = await import('./standMode.svelte');
+	it('applyParam підтримує messengers, adaptive, qr, 1, 0 та ігнорує невідомі значення', () => {
+		const standMode = new StandModeState();
 
 		standMode.applyParam('messengers');
 		expect(standMode.mode).toBe('messengers');
@@ -97,8 +97,8 @@ describe('standMode service', () => {
 		expect(standMode.mode).toBe('messengers');
 	});
 
-	it('handleContactClick перехоплює клік коли enabled=true і відкриває модалку', async () => {
-		const { standMode } = await import('./standMode.svelte');
+	it('handleContactClick перехоплює клік коли enabled=true і відкриває модалку', () => {
+		const standMode = new StandModeState();
 		standMode.setMode('messengers');
 
 		const eventNormal = {

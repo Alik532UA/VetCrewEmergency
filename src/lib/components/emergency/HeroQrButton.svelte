@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { settings } from '$lib/services/settings.svelte';
-	import { standMode } from '$lib/services/standMode.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
 
 	const isUk = $derived(settings.locale === 'uk');
 </script>

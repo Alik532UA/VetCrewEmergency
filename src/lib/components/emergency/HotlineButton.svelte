@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { HOTLINE } from '$lib/config';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { HOTLINE } from '#lib/config.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	/**
 	 * Кнопка гарячої лінії.

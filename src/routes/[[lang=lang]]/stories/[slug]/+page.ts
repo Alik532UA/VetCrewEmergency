@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { STORIES, findStory } from '$lib/data/stories';
-import { PREFIXED_LOCALES } from '$lib/i18n/locales';
+import { STORIES, findStory } from '#lib/data/stories.ts';
+import { PREFIXED_LOCALES } from '#lib/i18n/locales.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const entries: EntryGenerator = () =>

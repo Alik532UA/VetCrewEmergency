@@ -16,7 +16,7 @@
 
 ## Ключові інваріанти
 
-- **Префікс сховища**: `vetcrewemergency_` (доступ виключно через `$lib/services/storage.ts`).
+- **Префікс сховища**: `vetcrewemergency_` (доступ виключно через `#lib/services/storage.ts`).
 - **Мови**: 4 локалі (`uk`, `en`, `de`, `nl`), маршрутизація `src/routes/[[lang=lang]]/`.
 - **Дані контенту**: типізовані та валідовані через Zod.
 - **CSP**: Хешування інлайн-скриптів у `svelte.config.js` (`mode: 'hash'`).

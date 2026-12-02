@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { onDestroy } from 'svelte';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { createKeySequence } from '$lib/services/keySequence';
-	import { logService } from '$lib/services/logService.svelte';
-	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '$lib/services/resetService';
-	import { viewMode } from '$lib/controllers/viewMode.svelte';
-	import { debugMenu } from '$lib/services/debugMenu.svelte';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { createKeySequence } from '#lib/services/keySequence.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '#lib/services/resetService.ts';
+	import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
+	import { debugMenu } from '#lib/services/debugMenu.svelte.ts';
 
 	/**
 	 * The two service gestures: a run of `V` presses reveals the badge, a run of `R`

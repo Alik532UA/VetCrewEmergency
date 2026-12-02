@@ -1,29 +1,34 @@
 <script lang="ts">
 	import '../app.css';
-	import { t } from '$lib/i18n';
-	import { absoluteFromRoot, absoluteLocale, DEFAULT_OG_IMAGE, isHiddenRoute } from '$lib/config';
-	import { HTML_LANG, LOCALES, DEFAULT_LOCALE } from '$lib/i18n/locales';
+	import { t } from '#lib/i18n/index.ts';
+	import {
+		absoluteFromRoot,
+		absoluteLocale,
+		DEFAULT_OG_IMAGE,
+		isHiddenRoute
+	} from '#lib/config.ts';
+	import { HTML_LANG, LOCALES, DEFAULT_LOCALE } from '#lib/i18n/locales.ts';
 	import { untrack } from 'svelte';
-	import { settings } from '$lib/services/settings.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import { onNavigate, afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { browser } from '$app/environment';
-	import { trackPageView } from '$lib/services/analytics';
-	import { logService } from '$lib/services/logService.svelte';
-	import { refreshToday } from '$lib/services/clock.svelte';
-	import { scrollbar } from '$lib/services/scrollbar.svelte';
-	import { webVitals } from '$lib/controllers/webVitals.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import Footer from '$lib/components/Footer.svelte';
-	import LogCopyButton from '$lib/components/LogCopyButton.svelte';
-	import ServiceGestures from '$lib/components/ServiceGestures.svelte';
-	import { viewMode } from '$lib/controllers/viewMode.svelte';
-	import QrContactHost from '$lib/components/ui/QrContactHost.svelte';
-	import Toast from '$lib/components/ui/Toast.svelte';
-	import PageScrollbar from '$lib/components/ui/PageScrollbar.svelte';
-	import Minimap from '$lib/components/ui/Minimap.svelte';
-	import ScrollbarContextMenu from '$lib/components/ui/ScrollbarContextMenu.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
+	import { browser } from '$app/env';
+	import { trackPageView } from '#lib/services/analytics.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { refreshToday } from '#lib/services/clock.svelte.ts';
+	import { scrollbar } from '#lib/services/scrollbar.svelte.ts';
+	import { webVitals } from '#lib/controllers/webVitals.svelte.ts';
+	import Header from '#lib/components/Header.svelte';
+	import Footer from '#lib/components/Footer.svelte';
+	import LogCopyButton from '#lib/components/LogCopyButton.svelte';
+	import ServiceGestures from '#lib/components/ServiceGestures.svelte';
+	import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
+	import QrContactHost from '#lib/components/ui/QrContactHost.svelte';
+	import Toast from '#lib/components/ui/Toast.svelte';
+	import PageScrollbar from '#lib/components/ui/PageScrollbar.svelte';
+	import Minimap from '#lib/components/ui/Minimap.svelte';
+	import ScrollbarContextMenu from '#lib/components/ui/ScrollbarContextMenu.svelte';
+	import Icon from '#lib/components/ui/Icon.svelte';
 
 	let { data, children } = $props();
 	let showBackToTop = $state(false);
@@ -262,6 +267,7 @@
 
 	// View Transitions support
 	onNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 		if (!document.startViewTransition) return;
 
 		return new Promise((resolve) => {
@@ -296,7 +302,11 @@
 	// controller; this is just the mount point.
 	$effect(() => webVitals.start());
 
-	afterNavigate((nav) => trackPageView(nav.to?.url.pathname));
+	afterNavigate((nav) => {
+		if (nav.shallow && nav.type === 'goto') return;
+
+		return trackPageView(nav.to?.url.pathname);
+	});
 </script>
 
 <svelte:head>

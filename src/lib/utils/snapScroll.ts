@@ -1,7 +1,7 @@
-import { base } from '$app/paths';
-import { browser } from '$app/environment';
-import { LOCALES } from '$lib/i18n/locales';
-import { scrollbar } from '$lib/services/scrollbar.svelte';
+import { resolve } from '$app/paths';
+import { browser } from '$app/env';
+import { LOCALES } from '#lib/i18n/locales.ts';
+import { scrollbar } from '#lib/services/scrollbar.svelte.ts';
 
 /**
  * Плавний і повільний автодоводчик по розділах для коліщатка миші.
@@ -201,7 +201,7 @@ export function initSnapScrollController(): () => void {
 		// статися. CSS тут уже вимикає `scroll-snap-type` — якби JS лишався, настройка
 		// прибирала б слабший магніт і лишала сильніший.
 		if (reduceMotion.matches) return false;
-		return isHomePath(location.pathname, base);
+		return isHomePath(location.pathname, resolve('').replace(/\/$/, ''));
 	}
 
 	/** Крок до сусіднього розділу від того місця, куди сторінка ВЖЕ їде. */

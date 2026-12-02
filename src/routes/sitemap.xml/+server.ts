@@ -1,7 +1,7 @@
-import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '$lib/config';
-import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from '$lib/i18n/locales';
-import { LIBRARY } from '$lib/data/library';
-import { STORIES } from '$lib/data/stories';
+import { absoluteLocale, INDEXED_PATHS, isHiddenRoute } from '#lib/config.ts';
+import { DEFAULT_LOCALE, HTML_LANG, LOCALES, type Locale } from '#lib/i18n/locales.ts';
+import { LIBRARY } from '#lib/data/library/index.ts';
+import { STORIES } from '#lib/data/stories.ts';
 
 // Written at build time like every other page, so the file exists on a static host.
 export const prerender = true;

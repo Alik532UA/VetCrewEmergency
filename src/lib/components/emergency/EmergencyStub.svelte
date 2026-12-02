@@ -1,19 +1,19 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { base } from '$app/paths';
-	import { localePath } from '$lib/utils/withBase';
-	import { splitLocale } from '$lib/i18n/locales';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { settings } from '$lib/services/settings.svelte';
-	import { toggleFullscreen } from '$lib/services/fullscreen';
-	import VetCrewLogo from '$lib/components/VetCrewLogo.svelte';
+	import { resolve } from '$app/paths';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { splitLocale } from '#lib/i18n/locales.ts';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { toggleFullscreen } from '#lib/services/fullscreen.ts';
+	import VetCrewLogo from '#lib/components/VetCrewLogo.svelte';
 	import ContactLinks from './ContactLinks.svelte';
 	import HiddenPanel from './HiddenPanel.svelte';
 	import ScrollIndicator from './ScrollIndicator.svelte';
-	import { viewMode } from '$lib/controllers/viewMode.svelte';
-	import { debugMenu } from '$lib/services/debugMenu.svelte';
+	import { viewMode } from '#lib/controllers/viewMode.svelte.ts';
+	import { debugMenu } from '#lib/services/debugMenu.svelte.ts';
 
 	// 3 Scroll States (matching VetCrewHospital / VetCrewMain architecture):
 	// 1: Centered logo, minimal buttons
@@ -70,6 +70,8 @@
 	function toggleLanguage() {
 		const nextLocale = settings.locale === 'uk' ? 'en' : 'uk';
 		settings.setLocale(nextLocale);
+
+		const base = resolve('').replace(/\/$/, '');
 		const pathname =
 			base && page.url.pathname.startsWith(base)
 				? page.url.pathname.slice(base.length)

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { STORIES } from '$lib/data/stories';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Carousel from '$lib/components/ui/Carousel.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { STORIES } from '#lib/data/stories.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Carousel from '#lib/components/ui/Carousel.svelte';
 
 	/**
 	 * Історії порятунку на головній — стрічкою, що їде сама.

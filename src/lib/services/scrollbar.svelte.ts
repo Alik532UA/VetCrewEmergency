@@ -1,8 +1,8 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { MediaQuery } from 'svelte/reactivity';
-import { storage } from '$lib/services/storage';
-import { logService } from '$lib/services/logService.svelte';
-import { initSnapScrollController } from '$lib/utils/snapScroll';
+import { storage } from '#lib/services/storage.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { initSnapScrollController } from '#lib/utils/snapScroll.ts';
 
 /**
  * Which bar draws the page's scroll position (SCROLLBAR-v8).

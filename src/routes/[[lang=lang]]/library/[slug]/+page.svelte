@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { localePath } from '$lib/utils/withBase';
-	import { findArticle } from '$lib/data/library';
-	import { REPORT_URL } from '$lib/config';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { localePath } from '#lib/utils/withBase.ts';
+	import { findArticle } from '#lib/data/library/index.ts';
+	import { REPORT_URL } from '#lib/config.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
 
 	/**
 	 * Стаття бібліотеки — вісім блоків у незмінному порядку (див. `LibraryArticle`).

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { CONTACT_EMAIL } from '$lib/config';
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
-	import { handleEmailClick } from '$lib/utils/emailAction';
+	import { t } from '#lib/i18n/index.ts';
+	import { CONTACT_EMAIL } from '#lib/config.ts';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
+	import { handleEmailClick } from '#lib/utils/emailAction.ts';
 
 	const features = [
 		{ title: 'about.f1.title', text: 'about.f1.text' },

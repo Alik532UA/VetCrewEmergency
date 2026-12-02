@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { REPORT_EMAIL } from '$lib/config';
-	import PageMeta from '$lib/components/PageMeta.svelte';
-	import HotlineButton from '$lib/components/emergency/HotlineButton.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import { REPORT_EMAIL } from '#lib/config.ts';
+	import PageMeta from '#lib/components/PageMeta.svelte';
+	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
 
 	/**
 	 * Форма повідомлення про тварину.

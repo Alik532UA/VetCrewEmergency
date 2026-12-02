@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { storage } from './storage';
 
 export type ContactMode = 'messengers' | 'adaptive' | 'qr';
@@ -23,7 +23,7 @@ function parseStoredMode(raw: string | null): ContactMode {
 	return 'adaptive';
 }
 
-class StandModeState {
+export class StandModeState {
 	/**
 	 * Режим роботи кнопок зв'язку:
 	 * - `messengers`: всюди прямі контакти (дзвінок / Telegram) + кнопка QR
@@ -75,6 +75,7 @@ class StandModeState {
 	 */
 	handleContactClick(event: MouseEvent): boolean {
 		if (!this.enabled) return false;
+
 		if (
 			event.metaKey ||
 			event.ctrlKey ||

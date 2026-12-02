@@ -1,5 +1,5 @@
-import type { HandleClientError } from '@sveltejs/kit';
-import { logService } from '$lib/services/logService.svelte';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Неперехоплені помилки клієнта (ERROR-HANDLING-v8 § 2.4).
@@ -20,13 +20,24 @@ import { logService } from '$lib/services/logService.svelte';
  * імітувати трекінг, а не мати його. Збір звітів робить `logService` і кнопка
  * копіювання на службовому таблі.
  */
-export const handleError: HandleClientError = ({ error, event, status }) => {
+export const handleError: HandleClientError = ({ kind, error, event }) => {
+	const status =
+		kind === 'framework'
+			? error.status
+			: typeof error === 'object' && error !== null && 'status' in error
+				? Number((error as { status: unknown }).status)
+				: 500;
 	if (status === 404) return;
 
-	const normalized = error instanceof Error ? error : new Error(String(error));
+	const message =
+		error instanceof Error
+			? error.message
+			: typeof error === 'object' && error !== null && 'message' in error
+				? String((error as { message: unknown }).message)
+				: String(error);
 	logService.error(
 		'app',
-		`Unhandled client error at ${event?.url?.pathname ?? 'unknown route'}: ${normalized.message}`
+		`Unhandled client error at ${event?.url?.pathname ?? 'unknown route'}: ${message}`
 	);
 
 	/*
