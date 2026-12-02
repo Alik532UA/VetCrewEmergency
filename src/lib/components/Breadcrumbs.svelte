@@ -20,14 +20,18 @@
 				{#if item.href && i < items.length - 1}
 					<a
 						href={localePath(item.href)}
-						data-testid={`breadcrumb-${item.label.toLowerCase()}-link`}>{item.label}</a
+						data-testid={`breadcrumb-${item.label.toLowerCase()}-link`}
 					>
+						{item.label}
+					</a>
 				{:else}
 					<span
 						class="breadcrumbs__current"
 						aria-current="page"
-						data-testid={`breadcrumb-${item.label.toLowerCase()}-label`}>{item.label}</span
+						data-testid={`breadcrumb-${item.label.toLowerCase()}-label`}
 					>
+						{item.label}
+					</span>
 				{/if}
 			</li>
 		{/each}

@@ -42,8 +42,10 @@
 			<Icon name="email" size="1rem" />
 			<a
 				href="mailto:{CONTACT_EMAIL.rescue}"
-				onclick={(event) => handleEmailClick(event, CONTACT_EMAIL.rescue)}>{CONTACT_EMAIL.rescue}</a
+				onclick={(event) => handleEmailClick(event, CONTACT_EMAIL.rescue)}
 			>
+				{CONTACT_EMAIL.rescue}
+			</a>
 		</li>
 	</ul>
 

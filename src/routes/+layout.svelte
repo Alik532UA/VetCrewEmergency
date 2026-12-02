@@ -266,14 +266,13 @@
 	const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
 	// View Transitions support
-	onNavigate((navigation) => {
-		if (navigation.shallow && navigation.type === 'goto') return;
-		if (!document.startViewTransition) return;
+	onNavigate((nav) => {
+		if ((nav.shallow && nav.type === 'goto') || !document.startViewTransition) return;
 
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
 				resolve();
-				await navigation.complete;
+				await nav.complete;
 			});
 		});
 	});
@@ -303,9 +302,7 @@
 	$effect(() => webVitals.start());
 
 	afterNavigate((nav) => {
-		if (nav.shallow && nav.type === 'goto') return;
-
-		return trackPageView(nav.to?.url.pathname);
+		if (!(nav.shallow && nav.type === 'goto')) return trackPageView(nav.to?.url.pathname);
 	});
 </script>
 
@@ -393,9 +390,9 @@
 					<div class="container boundary__inner">
 						<h1>{t('error.server.title')}</h1>
 						<p>{t('error.generic')}</p>
-						<button class="btn btn--primary" onclick={reset} data-testid="boundary-retry-btn"
-							>{t('error.retry')}</button
-						>
+						<button class="btn btn--primary" onclick={reset} data-testid="boundary-retry-btn">
+							{t('error.retry')}
+						</button>
 					</div>
 				</section>
 			{/snippet}
@@ -414,8 +411,10 @@
 		style="--footer-lift: {footerLift}px;"
 		onclick={scrollToTop}
 		aria-label={t('a11y.backToTop')}
-		data-testid="back-to-top-btn"><Icon name="arrow-up" size="1.5rem" /></button
+		data-testid="back-to-top-btn"
 	>
+		<Icon name="arrow-up" size="1.5rem" />
+	</button>
 	<PageScrollbar /><Minimap /><ScrollbarContextMenu />
 {/if}
 

@@ -52,8 +52,9 @@
 		{#each features as f (f.title)}
 			<li class="feature">
 				<div class="feature__head">
-					<span class="feature__icon" aria-hidden="true"><Icon name={f.icon} size="1.35rem" /></span
-					>
+					<span class="feature__icon" aria-hidden="true">
+						<Icon name={f.icon} size="1.35rem" />
+					</span>
 					<h3 class="feature__title">{t(f.title)}</h3>
 				</div>
 				<p class="feature__text">{t(f.text)}</p>

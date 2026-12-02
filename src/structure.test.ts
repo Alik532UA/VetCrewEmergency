@@ -184,7 +184,7 @@ describe('§ 4.3 — a file that exists reads as work that was done', () => {
 	];
 
 	const reachable = new Set(entries);
-	for (let added = true; added; ) {
+	for (let added = true; added;) {
 		added = false;
 		for (const path of [...reachable]) {
 			for (const target of graph.get(path) ?? []) {
@@ -289,7 +289,7 @@ describe('§ 4.3 — a file that exists reads as work that was done', () => {
 			})
 		);
 
-		for (let added = true; added; ) {
+		for (let added = true; added;) {
 			added = false;
 			for (const path of scripts) {
 				if (reachable.has(path)) continue;

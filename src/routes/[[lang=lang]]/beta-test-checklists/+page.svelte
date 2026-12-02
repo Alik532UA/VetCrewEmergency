@@ -125,9 +125,9 @@
 	<div class="container beta__inner">
 		<p class="beta__progress">
 			{pick(BETA_UI.progress, locale)}:
-			<strong data-testid="beta-progress-value"
-				>{betaProgress.markedOnThisVersion} / {betaProgress.total}</strong
-			>
+			<strong data-testid="beta-progress-value">
+				{betaProgress.markedOnThisVersion} / {betaProgress.total}
+			</strong>
 			<!--
 				Версія була видима й доти — не було ЛОКАТОРА (§ 8.5.1,
 				`BETA-VERSION-VISIBLE`). Це не формальність: підказка «позначено на
@@ -244,8 +244,7 @@
 				readonly
 				value={fallback}
 				aria-label={pick(BETA_UI.copy, locale)}
-				data-testid="beta-report-input"
-			></textarea>
+				data-testid="beta-report-input"></textarea>
 		{/if}
 	</div>
 </section>

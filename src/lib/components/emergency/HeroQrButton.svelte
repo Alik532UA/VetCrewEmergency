@@ -9,7 +9,6 @@
 	type="button"
 	class="hero__qr"
 	onclick={() => standMode.openModal()}
-	aria-label={isUk ? 'QR-код для телефона' : 'QR code for phone'}
 	data-testid="hero-qr-btn"
 >
 	<svg
