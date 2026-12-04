@@ -65,7 +65,8 @@ const LIMITS: Array<[RegExp, number]> = [
  */
 const OVERSIZED: Record<string, number> = {
 	'src/lib/components/ui/Minimap.svelte': 376,
-	'src/routes/+layout.svelte': 328,
+	// One SSR metadata line supplies the current prefix to the first-frame script.
+	'src/routes/+layout.svelte': 329,
 	'src/lib/components/ui/Carousel.svelte': 310
 };
 

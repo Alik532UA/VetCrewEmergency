@@ -9,7 +9,7 @@
 	} from '#lib/config.ts';
 	import { HTML_LANG, LOCALES, DEFAULT_LOCALE } from '#lib/i18n/locales.ts';
 	import { untrack } from 'svelte';
-	import { settings } from '#lib/services/settings.svelte.ts';
+	import { settings, themeFirstFrame } from '#lib/services/settings.svelte.ts';
 	import { onNavigate, afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { browser } from '$app/env';
@@ -307,9 +307,9 @@
 </script>
 
 <svelte:head>
+	<meta name="theme-first-frame" content={JSON.stringify(themeFirstFrame())} />
 	<!--
 		No `description` here, and that is the fix rather than an omission.
-
 		`<svelte:head>` APPENDS to the head; it does not replace what is already in it.
 		A tag written here therefore does not become the default that a page overrides
 		— it becomes a second tag beside the page's own, and 208 of the 229 built pages

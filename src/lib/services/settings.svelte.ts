@@ -1,12 +1,22 @@
 import { browser } from '$app/env';
 import { untrack } from 'svelte';
-import { storage } from '#lib/services/storage.ts';
+import { PREFIX, storage } from '#lib/services/storage.ts';
 import { logService } from '#lib/services/logService.svelte.ts';
 
 import { DEFAULT_LOCALE, isLocale, type Locale } from '#lib/i18n/locales.ts';
 
 export type Theme = 'dark' | 'light';
 export type SiteStyle = 'modern' | 'minimal' | 'playful';
+export const THEME_SCHEME: Theme = 'dark';
+
+export function themeFirstFrame(prefix = PREFIX) {
+	return {
+		key: `${prefix}theme`,
+		scheme: THEME_SCHEME,
+		styleKey: `${prefix}style`,
+		scrollbarKey: `${prefix}scrollbarMode`
+	};
+}
 /**
  * Як поводиться проблисковий маячок.
  *
@@ -163,7 +173,11 @@ class Settings {
 			if (isBeaconMode(savedBeacons)) this.beacons = savedBeacons;
 
 			// Favorites
-			const savedFavs = storage.getJSON<string[]>('favorites');
+			const savedFavs = storage.getJSON(
+				'favorites',
+				(value): value is string[] =>
+					Array.isArray(value) && value.every((item) => typeof item === 'string')
+			);
 			if (savedFavs) {
 				this.favorites = savedFavs;
 				logService.info('storage', `Loaded ${this.favorites.length} favorites`);
