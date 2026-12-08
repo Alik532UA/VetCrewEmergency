@@ -70,12 +70,14 @@ test.describe('the beta checklist', () => {
 
 	test('keeps a mark across a reload', async ({ page }) => {
 		await page.goto(PAGE);
-		await page.getByTestId(`beta-vote-${tid(OTHER)}-ok-btn`).click();
+		const voteBtn = page.getByTestId(`beta-vote-${tid(OTHER)}-ok-btn`);
+		await voteBtn.click();
+		await expect(voteBtn).toHaveAttribute('aria-pressed', 'true');
 		const marked = await progress(page);
 
 		await page.reload();
 
-		expect(await progress(page)).toBe(marked);
+		await expect(page.getByTestId('beta-progress-value')).toHaveText(marked);
 		await expect(page.getByTestId(`beta-vote-${tid(OTHER)}-ok-btn`)).toHaveAttribute(
 			'aria-pressed',
 			'true'

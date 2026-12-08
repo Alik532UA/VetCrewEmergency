@@ -102,8 +102,11 @@ test('перемикання мови на презентаційній загл
 	});
 	await page.goto('/');
 
-	// Натиск 3 відкриває панель додаткових налаштувань (State 3)
-	await page.keyboard.press('Digit3');
+	// Натиск 3 відкриває панель додаткових налаштувань (State 3); повторюємо до завершення гідрації
+	await expect(async () => {
+		await page.keyboard.press('Digit3');
+		await expect(page.locator('.page-container.state-3')).toBeVisible({ timeout: 500 });
+	}).toPass({ timeout: 10000 });
 	const langBtn = page.getByTestId('stub-lang-toggle-btn');
 	await expect(langBtn).toBeVisible();
 	await expect(langBtn).toContainText('UK');

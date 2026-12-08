@@ -147,16 +147,23 @@
 		justify-content: center;
 		gap: 0.75rem;
 		pointer-events: none;
+		visibility: hidden;
 		opacity: 0;
 		transform: translateY(40px) scale(0.96);
 		transition:
 			transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-			opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+			opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 0.55s;
 	}
 	.hidden-panel-wrapper.is-visible {
 		pointer-events: auto;
+		visibility: visible;
 		opacity: 1;
 		transform: translateY(0) scale(1);
+		transition:
+			transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 0s;
 	}
 	.dev-panel-container,
 	.hidden-panel-content {
