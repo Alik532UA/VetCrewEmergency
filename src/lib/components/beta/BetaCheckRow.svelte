@@ -47,6 +47,18 @@
 
 	<p class="row__text" data-testid="beta-check-{tid}-text">{pick(check.text, locale)}</p>
 
+	{#if check.steps}
+		<ol class="row__steps" data-testid="beta-check-{tid}-steps-list">
+			{#each locale === 'uk' ? check.steps.uk : check.steps.en as step, i (i)}
+				<li>{step}</li>
+			{/each}
+		</ol>
+	{/if}
+
+	{#if check.coverage === 'covered'}
+		<p class="row__test">{check.test}</p>
+	{/if}
+
 	{#if stale}
 		<p class="row__stale" data-testid="beta-check-{tid}-stale-hint">
 			{pick(BETA_UI.stale, locale)}: v{mark.version}
@@ -72,6 +84,11 @@
 
 <style>
 	.row {
+		color-scheme: light dark;
+		--vote-ok: light-dark(#15803d, #22c55e);
+		--vote-fail: light-dark(#dc2626, #ef4444);
+		--vote-unclear: light-dark(#b45309, #fbbf24);
+		--vote-skip: light-dark(#0284c7, #38bdf8);
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-sm);
@@ -82,19 +99,19 @@
 	}
 
 	.row.row--ok {
-		border-color: #22c55e;
+		border-color: var(--vote-ok);
 		border-width: 2px;
 	}
 	.row.row--fail {
-		border-color: #ef4444;
+		border-color: var(--vote-fail);
 		border-width: 2px;
 	}
 	.row.row--unclear {
-		border-color: #eab308;
+		border-color: var(--vote-unclear);
 		border-width: 2px;
 	}
 	.row.row--skip {
-		border-color: #3b82f6;
+		border-color: var(--vote-skip);
 		border-width: 2px;
 	}
 
@@ -120,6 +137,24 @@
 		line-height: 1.5;
 	}
 
+	.row__steps {
+		margin: 0;
+		padding-inline-start: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+
+	.row__test {
+		font-family: monospace;
+		font-size: 0.8rem;
+		color: var(--color-text-muted);
+		overflow-wrap: anywhere;
+	}
+
 	.row__stale {
 		font-size: 0.85rem;
 		font-style: italic;
@@ -138,10 +173,6 @@
 	 * separate hues (ACCESSIBILITY-v8 § 6, WCAG 1.4.1).
 	 */
 	.row__vote {
-		--vote-ok: #22c55e;
-		--vote-fail: #ef4444;
-		--vote-unclear: #eab308;
-		--vote-skip: #3b82f6;
 		min-height: 44px;
 		min-width: 44px;
 		padding: 0 var(--space-md);

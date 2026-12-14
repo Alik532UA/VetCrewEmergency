@@ -128,6 +128,11 @@
 			<strong data-testid="beta-progress-value">
 				{betaProgress.markedOnThisVersion} / {betaProgress.total}
 			</strong>
+			{#if betaProgress.staleCount > 0}
+				<span class="beta__stale-count" data-testid="beta-stale-count-text">
+					({pick(BETA_UI.staleCount, locale)}: {betaProgress.staleCount})
+				</span>
+			{/if}
 			<!--
 				Версія була видима й доти — не було ЛОКАТОРА (§ 8.5.1,
 				`BETA-VERSION-VISIBLE`). Це не формальність: підказка «позначено на
@@ -142,7 +147,12 @@
 				посиланням: сторінка навмисно поза меню (§ 4), тож ні пункта меню,
 				ні історії вкладки в нього немає.
 			-->
-			<a class="beta__link" href={localePath('/')} data-testid="beta-home-link">
+			<a
+				class="beta__link"
+				href={localePath('/')}
+				data-sveltekit-preload-data="false"
+				data-testid="beta-home-link"
+			>
 				{pick(BETA_UI.back, locale)}
 			</a>
 		</p>
@@ -194,14 +204,20 @@
 		{/if}
 
 		<div class="beta__levels">
-			{#each byLevel as level, index (level.coverage)}
-				<BetaLevel
-					coverage={level.coverage}
-					checks={level.checks}
-					offset={offsetOf(index)}
-					{locale}
-				/>
-			{/each}
+			{#if tab.checks.length === 0}
+				<p class="beta__empty" data-testid="beta-empty-tab-text">
+					{pick(BETA_UI.emptyTab, locale)}
+				</p>
+			{:else}
+				{#each byLevel as level, index (level.coverage)}
+					<BetaLevel
+						coverage={level.coverage}
+						checks={level.checks}
+						offset={offsetOf(index)}
+						{locale}
+					/>
+				{/each}
+			{/if}
 		</div>
 
 		<div class="beta__actions">
@@ -311,6 +327,8 @@
 	.beta__link {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		min-width: 44px;
 		min-height: 44px;
 		color: var(--color-link);
 	}
@@ -332,9 +350,15 @@
 		border-color: currentColor;
 	}
 
-	.beta__version {
+	.beta__version,
+	.beta__stale-count {
 		color: var(--color-text-muted);
 		font-size: 0.85rem;
+	}
+
+	.beta__empty {
+		color: var(--color-text-muted);
+		font-style: italic;
 	}
 
 	.beta__tabs {

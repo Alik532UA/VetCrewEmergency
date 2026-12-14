@@ -24,15 +24,9 @@
 		isUk ? 'Цей сайт знаходиться в процесі розробки' : 'Website content is currently in progress'
 	);
 	let devLabel = $derived(isUk ? 'У розробці' : 'In dev');
-	let fsLabel = $derived(
-		isFullscreen
-			? isUk
-				? 'Звичайний екран'
-				: 'Exit Fullscreen'
-			: isUk
-				? 'На весь екран'
-				: 'Fullscreen'
-	);
+	const fsKey = $derived((isFullscreen ? 1 : 0) + (isUk ? 2 : 0));
+	const FS_LABELS = ['Fullscreen', 'Exit Fullscreen', 'На весь екран', 'Звичайний екран'] as const;
+	let fsLabel = $derived(FS_LABELS[fsKey]);
 
 	function toggleDevStatus() {
 		isPinned = !isPinned;

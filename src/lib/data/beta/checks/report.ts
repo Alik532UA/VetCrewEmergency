@@ -27,6 +27,18 @@ export const reportChecks: readonly BetaCheck[] = [
 			uk: 'Пройдіться стрілками чотирьох карток під першим екраном і кнопкою в кінці будь-якої статті бібліотеки. Усі мусять вести в той самий Telegram, а не на різні адреси.',
 			en: 'Follow the arrows on the four cards under the hero and the button at the end of any library article. All must lead to the same Telegram, not to different addresses.'
 		},
+		steps: {
+			uk: [
+				'На головній перевірте посилання на кожній із чотирьох карток одразу під першим екраном.',
+				'Відкрийте будь-яку статтю бібліотеки «Що робити, якщо…» й перевірте кнопку внизу статті.',
+				'Звірте, що всі адреси ведуть у той самий канал або бот Telegram.'
+			],
+			en: [
+				'On the home page check the action link on each of the four cards beneath the hero.',
+				'Open any article in «What to do if…» and check the button at the bottom.',
+				'Verify all links point to the exact same Telegram address.'
+			]
+		},
 		testid: 'article-report-btn',
 		coverage: 'manual'
 	},
@@ -47,6 +59,18 @@ export const reportChecks: readonly BetaCheck[] = [
 		text: {
 			uk: 'Відкрийте сторінку підтримки й натисніть кнопку пожертви. Мусить бути видно, куди саме веде кнопка, ще до натиску.',
 			en: 'Open the support page and press the donate button. Where the button leads must be visible before the press.'
+		},
+		steps: {
+			uk: [
+				'Відкрийте сторінку підтримки (/support).',
+				'Огляньте кнопку «Зробити пожертву» (і адресу посилання або підпис поруч) до натискання.',
+				'Натисніть «Зробити пожертву» й переконайтеся, що відкрилася очікувана сторінка.'
+			],
+			en: [
+				'Open the support page (/support).',
+				'Inspect «Make a donation» and its destination hint or URL preview before clicking.',
+				'Click «Make a donation» and confirm the destination matches.'
+			]
 		},
 		testid: 'support-donate-btn',
 		coverage: 'manual'

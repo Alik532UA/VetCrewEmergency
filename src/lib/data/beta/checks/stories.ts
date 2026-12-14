@@ -35,6 +35,18 @@ export const storyChecks: readonly BetaCheck[] = [
 			uk: 'У статті бібліотеки блок «Реальна історія порятунку» мусить вести на сторінку тієї історії, а не на загальний перелік.',
 			en: 'In a library article the “A real rescue” block must lead to that story’s page, not to the general list.'
 		},
+		steps: {
+			uk: [
+				'Відкрийте статтю в розділі «Що робити, якщо…», що має реальну історію.',
+				'Прогорніть до блоку «Реальна історія порятунку» та натисніть посилання.',
+				'Переконайтеся, що відкрилася окрема сторінка цієї історії, а не загальний список «Історії порятунку».'
+			],
+			en: [
+				'Open a library article in «What to do if…» that includes a rescue case.',
+				'Scroll to the «A real rescue» block and click its link.',
+				'Verify it opens that specific story page rather than the general list.'
+			]
+		},
 		testid: 'article-story-link',
 		coverage: 'manual'
 	}

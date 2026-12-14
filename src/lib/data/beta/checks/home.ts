@@ -53,6 +53,18 @@ export const homeChecks: readonly BetaCheck[] = [
 			uk: 'У розділі «Що робити, якщо…» натисніть «Як діяти» на будь-якій картці. Мусить відкритися стаття саме про ту тварину, що на картці.',
 			en: 'In the “What to do if…” section press “What to do” on any card. The article that opens must be about the animal on that card.'
 		},
+		steps: {
+			uk: [
+				'Прогорніть головну сторінку до розділу «Що робити, якщо…».',
+				'Оберіть будь-яку картку тварини й натисніть кнопку «Як діяти».',
+				'Перевірте заголовок і текст відкритої сторінки — вона мусить відповідати саме вибраній тварині.'
+			],
+			en: [
+				'Scroll down the home page to the «What to do if…» section.',
+				'Pick any animal card and click «What to do».',
+				'Confirm the opened article matches the animal on that card.'
+			]
+		},
 		testid: 'library-card-link',
 		coverage: 'manual'
 	}
