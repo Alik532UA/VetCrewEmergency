@@ -118,7 +118,7 @@ export const REPORT_EMAIL = CONTACT_EMAIL.rescue;
  * `target="_blank" rel="noopener noreferrer"` — інакше людина з наполовину
  * заповненим повідомленням ідe геть зі сторінки.
  */
-export const REPORT_URL = 'https://t.me/alik532';
+export const REPORT_URL = 'https://t.me/VetCrewEmergency';
 
 /**
  * Сайт самої організації.

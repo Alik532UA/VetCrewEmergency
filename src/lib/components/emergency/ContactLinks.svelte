@@ -34,7 +34,7 @@
 			name: isUk ? 'Написати в Telegram' : 'Message on Telegram',
 			url: REPORT_URL,
 			sublabel: isUk ? 'Написати' : 'Telegram',
-			tooltip: '@alik532',
+			tooltip: '@VetCrewEmergency',
 			brandColor: 'var(--beacon-blue)'
 		}
 	]);
