@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
-	import { STORIES } from '#lib/data/stories.ts';
+	import { STORIES, STORY_ICON } from '#lib/data/stories.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import Carousel from '#lib/components/ui/Carousel.svelte';
@@ -22,7 +22,9 @@
 <Carousel testId="stories-carousel">
 	{#each STORIES as s (s.slug)}
 		<a class="story" href={localePath(`/stories/${s.slug}`, lang)}>
-			<span class="story__shot" aria-hidden="true">{s.emoji}</span>
+			<span class="story__shot" aria-hidden="true">
+				<Icon name={STORY_ICON[s.slug] ?? 'paw'} size="2rem" />
+			</span>
 			<h3>{s.title[lang]}</h3>
 			<p>{s.summary[lang]}</p>
 			<span class="story__more">
@@ -75,9 +77,10 @@
 		place-items: center;
 		margin-bottom: 0.35rem;
 		aspect-ratio: 16 / 9;
+		border: var(--border-width) solid var(--color-border);
 		border-radius: var(--radius-md);
-		background: var(--gradient-hero);
-		font-size: 2.25rem;
+		background: var(--color-bg-surface);
+		color: var(--color-text-muted);
 	}
 
 	.story h3 {
@@ -102,7 +105,7 @@
 		margin-top: auto;
 		margin-left: auto;
 		padding: 0.4rem 0.4rem 0;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--color-accent);
 	}
 </style>

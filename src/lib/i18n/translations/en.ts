@@ -19,7 +19,7 @@ export const en = {
 	'hotline.placeholder': 'The number will be filled in before launch',
 	'hero.title.1': 'Found a wild animal',
 	'hero.title.2': 'in trouble?',
-	'hero.title.3': 'We can help.',
+	'hero.title.3': 'We can help',
 	'hero.text':
 		'We come out to the animal, give emergency aid, then treat and rehabilitate it. Our goal is to return it to the wild. Where that is impossible, we provide a home for life.',
 	'hero.report': 'Report a sighting',

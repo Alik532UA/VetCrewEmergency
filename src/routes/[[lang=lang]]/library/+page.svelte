@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
-	import { LIBRARY_BY_GROUP, GROUP_EMOJI } from '#lib/data/library/index.ts';
+	import { LIBRARY_BY_GROUP, GROUP_ICON } from '#lib/data/library/index.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
@@ -44,7 +44,7 @@
 	<nav class="jump" aria-label={t('library.groups')} data-testid="library-groups-list">
 		{#each LIBRARY_BY_GROUP as g (g.group)}
 			<a class="jump__chip" href="#group-{g.group}" data-testid="library-group-{g.group}-link">
-				<span aria-hidden="true">{GROUP_EMOJI[g.group]}</span>
+				<Icon name={GROUP_ICON[g.group]} size="1rem" />
 				{t(`library.group.${g.group}`)}
 				<span class="jump__count">{g.items.length}</span>
 			</a>
@@ -55,7 +55,7 @@
 		{#each LIBRARY_BY_GROUP as g (g.group)}
 			<section class="group">
 				<h2 class="group__title" id="group-{g.group}">
-					<span aria-hidden="true">{GROUP_EMOJI[g.group]}</span>
+					<Icon name={GROUP_ICON[g.group]} size="1.125rem" />
 					{t(`library.group.${g.group}`)}
 				</h2>
 
@@ -63,7 +63,9 @@
 					{#each g.items as a (a.slug)}
 						<li class="card">
 							<div class="card__head">
-								<span class="card__emoji" aria-hidden="true">{a.emoji}</span>
+								<span class="card__icon" aria-hidden="true">
+									<Icon name={GROUP_ICON[a.group]} size="1.125rem" />
+								</span>
 								<h3>{a.title[lang]}</h3>
 							</div>
 							<p>{a.teaser[lang]}</p>
@@ -147,8 +149,9 @@
 
 	.page__title {
 		margin: 0;
-		font-size: clamp(1.6rem, 4vw, 2.5rem);
-		text-transform: uppercase;
+		font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
 
 	.page__subtitle {
@@ -192,8 +195,13 @@
 		color: var(--color-text-muted);
 	}
 
-	.card__emoji {
-		font-size: 1.75rem;
+	.card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25rem;
+		color: var(--color-text-muted);
+		flex-shrink: 0;
 	}
 
 	.card__link {

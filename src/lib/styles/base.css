@@ -12,7 +12,7 @@
 	/* Transitions */
 	--transition-fast: 0.15s ease;
 	--transition-normal: 0.3s ease;
-	--transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+	--transition-spring: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 
 	/* Modern Glassmorphism System.
 	   No var() fallbacks here on purpose: --color-bg-card is declared by every theme,
@@ -72,7 +72,7 @@
 	 * нижче 100% воно домальовувалося в 0.8 px і зникало: рамка є в коді, а на
 	 * вигляд її немає. Тепер це токен, тож наступна зміна — один рядок, а не сорок.
 	 */
-	--border-width: 3px;
+	--border-width: 1px;
 
 	/*
 	 * Панель під цілим розділом — тонша за решту.
@@ -82,7 +82,7 @@
 	 * — як рамка для картини. Тонша лінія на більшій площі дає ТЕ САМЕ відчуття
 	 * ваги, тому число менше, а не тому, що панель менш важлива.
 	 */
-	--border-width-soft: 2px;
+	--border-width-soft: 1px;
 
 	/*
 	 * Довжина спалаху маячка — і, що те саме, проміжку між спалахами.
@@ -420,7 +420,7 @@ h2,
 h3,
 h4 {
 	font-family: var(--font-accent);
-	font-weight: 800;
+	font-weight: 600;
 	line-height: 1.2;
 }
 

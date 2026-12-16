@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
-	import { STORIES } from '#lib/data/stories.ts';
+	import { STORIES, STORY_ICON } from '#lib/data/stories.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
@@ -19,7 +19,9 @@
 		{#each STORIES as s (s.slug)}
 			<li class="card">
 				<div class="card__head">
-					<span class="card__emoji" aria-hidden="true">{s.emoji}</span>
+					<span class="card__icon" aria-hidden="true">
+						<Icon name={STORY_ICON[s.slug] ?? 'paw'} size="1.125rem" />
+					</span>
 					<h2>{s.title[lang]}</h2>
 				</div>
 				<p>{s.summary[lang]}</p>
@@ -41,8 +43,9 @@
 
 	.page__title {
 		margin: 0;
-		font-size: clamp(1.6rem, 4vw, 2.5rem);
-		text-transform: uppercase;
+		font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
 
 	.page__subtitle {
@@ -86,8 +89,13 @@
 		color: var(--color-text-muted);
 	}
 
-	.card__emoji {
-		font-size: 1.75rem;
+	.card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25rem;
+		color: var(--color-text-muted);
+		flex-shrink: 0;
 	}
 
 	.card__link {

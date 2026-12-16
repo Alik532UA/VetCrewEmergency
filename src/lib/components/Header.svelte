@@ -111,7 +111,9 @@
 		-webkit-backdrop-filter: blur(calc(var(--header-shadow) * 16px));
 		backdrop-filter: blur(calc(var(--header-shadow) * 16px));
 		border-bottom: none;
-		transition: all var(--transition-normal);
+		transition:
+			background-color var(--transition-normal),
+			backdrop-filter var(--transition-normal);
 
 		/* The default the inline style above overrides on every frame. Declared rather
 		   than written as a var() fallback: a fallback would keep working the day the

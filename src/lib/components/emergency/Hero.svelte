@@ -85,12 +85,15 @@
 					onclick={(e) => standMode.handleContactClick(e)}
 					data-testid="hero-report-link"
 				>
-					<Icon name="telegram" size="1.25rem" />
+					<Icon name="telegram" size="1.125rem" />
 					<span>
 						<strong>{t('hero.report')}</strong>
 						<small>{t('hero.reportHint')}</small>
 					</span>
 				</a>
+			</div>
+
+			<div class="hero__utility">
 				<HeroQrButton />
 			</div>
 
@@ -174,12 +177,13 @@
 	.hero__title {
 		display: flex;
 		flex-direction: column;
-		margin: 0 0 0.35rem;
+		margin: 0 0 0.5rem;
 		/* Дрібніше, ніж було: у референсі заголовок займає третину колонки, а не
 		   весь екран — під ним мусять поміститися дві кнопки й рядок про зону. */
-		font-size: clamp(2rem, 4.2vw, 3.4rem);
-		line-height: 1.04;
-		text-transform: uppercase;
+		font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.06;
 	}
 
 	.hero__accent {
@@ -189,9 +193,7 @@
 	.hero__tagline {
 		margin: 0 0 1rem;
 		font-size: 0.9rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+		font-weight: 500;
 		color: var(--color-text-muted);
 	}
 
@@ -204,7 +206,11 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.hero__utility {
+		margin-bottom: 0.5rem;
 	}
 
 	/*
@@ -220,8 +226,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
-		padding: 0.9rem 1.4rem;
-		border-radius: var(--radius-lg);
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius-md);
 		/*
 		 * Суцільний синій без рамки.
 		 *

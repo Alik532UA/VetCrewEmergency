@@ -163,7 +163,7 @@
 
 	.footer__name {
 		margin: 0.5rem 0 0;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.footer__tagline {
@@ -173,9 +173,8 @@
 
 	.footer__col h2 {
 		margin: 0 0 0.6rem;
-		font-size: 1rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
+		font-weight: 500;
 		color: var(--color-text-muted);
 	}
 
@@ -273,8 +272,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
-		padding: 0.9rem 1.4rem;
-		border-radius: var(--radius-lg);
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius-md);
 		/*
 		 * Суцільний синій без рамки.
 		 *

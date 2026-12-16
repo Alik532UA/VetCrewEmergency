@@ -61,4 +61,12 @@ export type IconName =
 	| 'team'
 	| 'science'
 	| 'bird'
+	| 'feather'
+	| 'rabbit'
+	| 'turtle'
+	| 'squirrel'
+	| 'fish'
+	| 'footprints'
+	| 'hospital'
+	| 'trees'
 	| 'pulse';

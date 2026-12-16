@@ -66,7 +66,8 @@
 		width: 3.75rem;
 		height: 3.75rem;
 		margin-bottom: 0.35rem;
-		border: var(--border-width) solid var(--color-accent);
+		border: var(--border-width) solid
+			color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
 		border-radius: 50%;
 		color: var(--color-accent);
 	}
@@ -74,6 +75,7 @@
 	.chain__title {
 		margin: 0;
 		font-size: 0.95rem;
+		font-weight: 600;
 	}
 
 	.chain__text {

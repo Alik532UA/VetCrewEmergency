@@ -83,17 +83,15 @@
 
 	.about__eyebrow {
 		margin: 0 0 0.5rem;
-		font-size: 0.95rem;
-		font-weight: 800;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
+		font-weight: 500;
 		color: var(--color-accent);
 	}
 
 	.about__claim {
 		margin: 0 0 1rem;
 		font-size: clamp(1.35rem, 2.6vw, 1.9rem);
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.15;
 	}
 
@@ -111,12 +109,13 @@
 			color var(--transition-fast);
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
-		padding: 0.6rem 1.2rem;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0.625rem 1.125rem;
 		border: var(--border-width) solid var(--color-border);
-		border-radius: var(--radius-full);
+		border-radius: var(--radius-md);
 		color: inherit;
-		font-weight: 600;
+		font-weight: 500;
 		text-decoration: none;
 	}
 

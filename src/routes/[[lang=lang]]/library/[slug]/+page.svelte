@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
-	import { findArticle } from '#lib/data/library/index.ts';
+	import { findArticle, GROUP_ICON } from '#lib/data/library/index.ts';
 	import { REPORT_URL } from '#lib/config.ts';
 	import { standMode } from '#lib/services/standMode.svelte.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
@@ -36,7 +36,12 @@
 	<Breadcrumbs
 		items={[{ label: t('library.title'), href: '/library' }, { label: a.title[lang] }]}
 	/>
-	<h1 class="page__title"><span aria-hidden="true">{a.emoji}</span> {a.title[lang]}</h1>
+	<h1 class="page__title">
+		<span class="page__title-icon" aria-hidden="true">
+			<Icon name={GROUP_ICON[a.group]} size="1.5rem" />
+		</span>
+		{a.title[lang]}
+	</h1>
 
 	<p class="answer">
 		<span class="answer__label">{t('library.answer')}</span>
@@ -100,7 +105,7 @@
 							href={localePath(`/library/${r.slug}`, lang)}
 							data-testid="article-related-{r.slug}-link"
 						>
-							<span aria-hidden="true">{r.emoji}</span>
+							<Icon name={GROUP_ICON[r.group]} size="1rem" />
 							{r.title[lang]}
 						</a>
 					</li>
@@ -175,16 +180,25 @@
 	}
 
 	.page__title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 		margin: 0.25rem 0 1rem;
 		font-size: clamp(1.5rem, 4vw, 2.25rem);
+		font-weight: 600;
+	}
+
+	.page__title-icon {
+		display: inline-flex;
+		color: var(--color-accent);
+		flex-shrink: 0;
 	}
 
 	.answer__label {
 		display: block;
-		margin-bottom: 0.2rem;
+		margin-bottom: 0.25rem;
 		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-weight: 500;
 		color: var(--color-text-muted);
 	}
 

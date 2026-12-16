@@ -75,7 +75,7 @@
 	--case-injured: #d99a3c;
 	--case-cruelty: #d99a3c;
 	--case-front: #d99a3c;
-	--case-baby: #6fadc5;
+	--case-baby: #d99a3c;
 
 	/* Backgrounds */
 	--color-bg: #030e08;
@@ -109,7 +109,6 @@
 	--header-border: transparent;
 	--footer-bg: #132510;
 	--footer-wave: #0e1710;
-	--gradient-hero: linear-gradient(135deg, #1f3524, #0e1710);
 
 	/* Components */
 

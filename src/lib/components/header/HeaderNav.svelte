@@ -168,7 +168,7 @@
 	}
 
 	.header__write--quiet {
-		border-color: var(--beacon-blue);
+		border-color: color-mix(in srgb, var(--btn-tint) 55%, var(--color-border));
 		background: transparent;
 		color: var(--color-text);
 	}

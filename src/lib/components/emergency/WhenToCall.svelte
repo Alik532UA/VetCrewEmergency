@@ -59,7 +59,7 @@
 	{#each cases as item (item.title)}
 		<li class="case" style="--case-accent: {item.tint}" data-testid="when-{item.id}-card">
 			<div class="case__head">
-				<span class="case__icon" aria-hidden="true"><Icon name={item.icon} size="1.6rem" /></span>
+				<span class="case__icon" aria-hidden="true"><Icon name={item.icon} size="1.125rem" /></span>
 				<!-- `h2`, а не `h3`: у цього розділу немає видимого заголовка (ім'я дає
 					 `aria-label`), тож картки йдуть одразу під `h1` першого екрана. `h3`
 					 перестрибував рівень, і axe називав це `heading-order` — те саме, що
@@ -91,10 +91,9 @@
 	.case {
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
-		padding: 1.4rem;
-		border: var(--border-width) solid
-			color-mix(in srgb, var(--case-accent) 32%, var(--color-border));
+		gap: 0.5rem;
+		padding: 1.25rem;
+		border: var(--border-width) solid var(--color-border);
 		border-radius: var(--radius-lg);
 		background: var(--color-bg-surface);
 		color: var(--case-accent);
@@ -103,7 +102,7 @@
 	.case__head {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 0.5rem;
 	}
 
 	.case__icon {
@@ -114,9 +113,8 @@
 	.case__title {
 		margin: 0;
 		font-size: 1rem;
-		font-weight: 800;
-		line-height: 1.25;
-		text-transform: uppercase;
+		font-weight: 600;
+		line-height: 1.3;
 	}
 
 	.case__text {

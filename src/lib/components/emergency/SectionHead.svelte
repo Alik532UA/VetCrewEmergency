@@ -33,8 +33,9 @@
 
 	.head__title {
 		margin: 0;
-		font-size: clamp(1.4rem, 3.5vw, 2.25rem);
-		text-transform: uppercase;
+		font-size: clamp(1.4rem, 3.2vw, 2.125rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
 
 	.head__subtitle {

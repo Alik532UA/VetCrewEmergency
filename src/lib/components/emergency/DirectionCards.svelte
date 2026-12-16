@@ -16,7 +16,7 @@
 	const directions = [
 		{
 			icon: 'siren',
-			emoji: '🚑',
+			shotIcon: 'ambulance',
 			/* Власна назва цього сайту приходить зі словника — вона перекладається. */
 			brand: null,
 			tagline: 'app.tagline',
@@ -25,7 +25,7 @@
 		},
 		{
 			icon: 'stethoscope',
-			emoji: '🏥',
+			shotIcon: 'hospital',
 			brand: 'Vet Crew Hospital',
 			tagline: 'directions.hospital.tagline',
 			text: 'directions.hospital.text',
@@ -33,7 +33,7 @@
 		},
 		{
 			icon: 'shield',
-			emoji: '🌳',
+			shotIcon: 'trees',
 			brand: 'Vet Crew Sanctuary',
 			tagline: 'directions.sanctuary.tagline',
 			text: 'directions.sanctuary.text',
@@ -45,7 +45,9 @@
 <ul class="dirs">
 	{#each directions as d (d.icon)}
 		<li class="dir" class:dir--current={d.current}>
-			<span class="dir__shot" aria-hidden="true">{d.emoji}</span>
+			<span class="dir__shot" aria-hidden="true">
+				<Icon name={d.shotIcon} size="2.25rem" />
+			</span>
 			<span class="dir__brand">
 				<Icon name={d.icon} size="1.3rem" />
 				<strong>{d.brand ?? t('app.title.full')}</strong>
@@ -86,9 +88,10 @@
 		place-items: center;
 		margin-bottom: 0.5rem;
 		aspect-ratio: 16 / 9;
+		border: var(--border-width) solid var(--color-border);
 		border-radius: var(--radius-md);
-		background: var(--gradient-hero);
-		font-size: 2.5rem;
+		background: var(--color-bg-surface);
+		color: var(--color-accent);
 	}
 
 	.dir__brand {
@@ -99,13 +102,13 @@
 		color: var(--color-accent);
 		font-family: var(--font-accent);
 		font-size: 1.05rem;
-		text-transform: uppercase;
+		font-weight: 600;
 	}
 
 	.dir__tagline {
 		margin: 0;
 		padding: 0 0.5rem;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.dir__text {
@@ -123,6 +126,6 @@
 
 	.dir--current .dir__state {
 		color: var(--color-accent);
-		font-weight: 600;
+		font-weight: 500;
 	}
 </style>

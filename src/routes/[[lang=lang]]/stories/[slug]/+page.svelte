@@ -3,6 +3,7 @@
 	import { localePath } from '#lib/utils/withBase.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
+	import { STORY_ICON } from '#lib/data/stories.ts';
 	import PageMeta from '#lib/components/PageMeta.svelte';
 	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
 	import HotlineButton from '#lib/components/emergency/HotlineButton.svelte';
@@ -27,7 +28,12 @@
 	<Breadcrumbs
 		items={[{ label: t('stories.title'), href: '/stories' }, { label: s.title[lang] }]}
 	/>
-	<h1 class="page__title"><span aria-hidden="true">{s.emoji}</span> {s.title[lang]}</h1>
+	<h1 class="page__title">
+		<span class="page__title-icon" aria-hidden="true">
+			<Icon name={STORY_ICON[s.slug] ?? 'paw'} size="1.5rem" />
+		</span>
+		{s.title[lang]}
+	</h1>
 
 	<p class="lead">{s.summary[lang]}</p>
 
@@ -65,8 +71,18 @@
 	}
 
 	.page__title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 		margin: 0.25rem 0 1rem;
 		font-size: clamp(1.5rem, 4vw, 2.25rem);
+		font-weight: 600;
+	}
+
+	.page__title-icon {
+		display: inline-flex;
+		color: var(--color-accent);
+		flex-shrink: 0;
 	}
 
 	.lead {

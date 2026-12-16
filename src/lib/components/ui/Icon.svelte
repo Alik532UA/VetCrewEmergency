@@ -19,6 +19,14 @@
 		FlaskConical,
 		Bird,
 		HeartPulse,
+		Feather,
+		Rabbit,
+		Turtle,
+		Squirrel,
+		Fish,
+		Footprints,
+		Hospital,
+		Trees,
 		Cat,
 		Dog,
 		Heart,
@@ -63,7 +71,7 @@
 		testId?: string;
 	}
 
-	let { name, size = '1em', class: className = '', strokeWidth = 2, testId }: Props = $props();
+	let { name, size = '1em', class: className = '', strokeWidth = 1.5, testId }: Props = $props();
 
 	const finalTestId = $derived(
 		testId ? (testId.endsWith('-icon') ? testId : `${testId}-icon`) : undefined
@@ -189,6 +197,22 @@
 			<FlaskConical {size} class={className} {strokeWidth} />
 		{:else if name === 'bird'}
 			<Bird {size} class={className} {strokeWidth} />
+		{:else if name === 'feather'}
+			<Feather {size} class={className} {strokeWidth} />
+		{:else if name === 'rabbit'}
+			<Rabbit {size} class={className} {strokeWidth} />
+		{:else if name === 'turtle'}
+			<Turtle {size} class={className} {strokeWidth} />
+		{:else if name === 'squirrel'}
+			<Squirrel {size} class={className} {strokeWidth} />
+		{:else if name === 'fish'}
+			<Fish {size} class={className} {strokeWidth} />
+		{:else if name === 'footprints'}
+			<Footprints {size} class={className} {strokeWidth} />
+		{:else if name === 'hospital'}
+			<Hospital {size} class={className} {strokeWidth} />
+		{:else if name === 'trees'}
+			<Trees {size} class={className} {strokeWidth} />
 		{:else if name === 'pulse'}
 			<HeartPulse {size} class={className} {strokeWidth} />
 		{/if}

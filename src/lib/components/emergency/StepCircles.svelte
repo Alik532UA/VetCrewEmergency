@@ -68,7 +68,7 @@
 
 	.step__sep {
 		position: absolute;
-		top: 2.125rem;
+		top: 2rem;
 		right: -0.6rem;
 		transform: translateY(-50%);
 		color: var(--color-text-muted);
@@ -77,10 +77,11 @@
 	.step__badge {
 		display: grid;
 		place-items: center;
-		width: 4.25rem;
-		height: 4.25rem;
-		margin-bottom: 0.4rem;
-		border: var(--border-width) solid var(--color-accent);
+		width: 4rem;
+		height: 4rem;
+		margin-bottom: 0.5rem;
+		border: var(--border-width) solid
+			color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
 		border-radius: 50%;
 		color: var(--color-accent);
 	}
@@ -88,7 +89,7 @@
 	.step__title {
 		margin: 0;
 		font-size: 0.95rem;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.3;
 	}
 

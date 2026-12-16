@@ -16,7 +16,7 @@
 		viewBox="0 0 24 24"
 		fill="none"
 		stroke="currentColor"
-		stroke-width="2"
+		stroke-width="1.5"
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		aria-hidden="true"
@@ -26,9 +26,8 @@
 		<rect x="3" y="14" width="7" height="7" rx="1" />
 		<path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3M20 20h1" />
 	</svg>
-	<span>
-		<strong>{isUk ? 'QR-код' : 'QR'}</strong>
-		<small>{isUk ? 'на телефон' : 'to phone'}</small>
+	<span class="hero__qr-label">
+		{isUk ? 'QR-код на телефон' : 'QR code to phone'}
 	</span>
 </button>
 
@@ -36,41 +35,38 @@
 	.hero__qr {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.65rem;
-		padding: 0.9rem 1.2rem;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
 		min-height: 44px;
-		border-radius: var(--radius-lg);
-		border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
-		background: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg));
-		color: var(--color-text);
+		border-radius: var(--radius-md);
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--color-text-muted);
 		font: inherit;
+		font-size: 0.875rem;
 		text-align: left;
 		cursor: pointer;
 		transition:
 			background-color var(--transition-fast),
-			border-color var(--transition-fast);
+			border-color var(--transition-fast),
+			color var(--transition-fast);
 	}
 
 	.hero__qr:hover,
 	.hero__qr:focus-visible {
-		background: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg));
-		border-color: var(--color-accent);
+		background: var(--control-surface);
+		border-color: var(--color-border);
+		color: var(--color-text);
 	}
 
 	.hero__qr-icon {
-		width: 1.25rem;
-		height: 1.25rem;
+		width: 1.125rem;
+		height: 1.125rem;
 		color: var(--color-accent);
 		flex-shrink: 0;
 	}
 
-	.hero__qr span {
-		display: flex;
-		flex-direction: column;
-		line-height: 1.25;
-	}
-
-	.hero__qr small {
-		color: var(--color-text-muted);
+	.hero__qr-label {
+		font-weight: 500;
 	}
 </style>

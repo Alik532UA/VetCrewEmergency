@@ -49,8 +49,9 @@
 
 	.page__title {
 		margin: 0 0 0.5rem;
-		font-size: clamp(1.6rem, 4vw, 2.5rem);
-		text-transform: uppercase;
+		font-size: clamp(1.6rem, 3.6vw, 2.25rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
 
 	.page__lead {

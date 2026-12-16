@@ -68,13 +68,14 @@
 
 	.support__title {
 		margin: 0;
-		font-size: clamp(1.4rem, 3.5vw, 2.25rem);
-		text-transform: uppercase;
+		font-size: clamp(1.4rem, 3.2vw, 2.125rem);
+		font-weight: 600;
+		letter-spacing: -0.015em;
 	}
 
 	.support__subtitle {
 		margin: 0.35rem 0 0.75rem;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--color-accent);
 	}
 
@@ -88,28 +89,12 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		padding: 0.85rem 1.5rem;
-		border-radius: var(--radius-full);
-		/*
-		 * Зелена, а не червона.
-		 *
-		 * Червоний на цьому сайті означає «дзвони зараз»: гаряча лінія в шапці, у
-		 * першому екрані й у підвалі. Пожертва — дія важлива, але не термінова, і
-		 * пофарбована однаково вона з тим червоним конкурує: людина в критичну мить
-		 * бачить два однакові червоні блоки й мусить читати, який із них номер.
-		 *
-		 * Пара кольорів без нових токенів: заливка — зелений у своїй ТЕКСТОВІЙ ролі
-		 * (у темній темі світлий, у світлій темний), напис — тло теми, тобто завжди
-		 * протилежне за світлістю. Заміряно: 9.18:1 у темній темі, 8.6:1 у світлій;
-		 * сама кнопка проти панелі — 8.72:1 і 8.93:1.
-		 *
-		 * Обидві кнопки («Зробити пожертву» та «Перейти до крамниці») мають
-		 * однаковий стиль, колір та відступи, оскільки ведуть до рівноцінних дій
-		 * підтримки проєкту.
-		 */
+		min-height: 44px;
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius-md);
 		background: var(--color-primary-on-surface);
 		color: var(--color-bg);
-		font-weight: 700;
+		font-weight: 500;
 		text-decoration: none;
 		transition: background-color var(--transition-fast);
 	}

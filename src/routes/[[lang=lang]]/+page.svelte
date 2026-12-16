@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { localePath } from '#lib/utils/withBase.ts';
-	import { LIBRARY } from '#lib/data/library/index.ts';
+	import { LIBRARY, GROUP_ICON } from '#lib/data/library/index.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import Icon from '#lib/components/ui/Icon.svelte';
 	import PageMeta from '#lib/components/PageMeta.svelte';
@@ -83,7 +83,9 @@
 				{#each LIBRARY as a (a.slug)}
 					<li class="card">
 						<div class="card__head">
-							<span class="card__emoji" aria-hidden="true">{a.emoji}</span>
+							<span class="card__icon" aria-hidden="true">
+								<Icon name={GROUP_ICON[a.group]} size="1.125rem" />
+							</span>
 							<h3>{a.title[lang]}</h3>
 						</div>
 						<p class="card__teaser">{a.teaser[lang]}</p>
@@ -272,13 +274,11 @@
 		align-items: center;
 		position: relative;
 		z-index: 1;
-		display: flex;
-		align-items: center;
 		gap: 0.4rem;
 		margin-top: 1rem;
 		margin-left: auto;
 		width: fit-content;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--color-accent);
 		text-decoration: none;
 	}
@@ -313,12 +313,14 @@
 	.card__head {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 0.5rem;
 	}
 
 	.card h3 {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: 1rem;
+		font-weight: 500;
+		line-height: 1.35;
 	}
 
 	.card p {
@@ -330,9 +332,12 @@
 		display: none;
 	}
 
-	.card__emoji {
-		font-size: 1.75rem;
-		line-height: 1;
+	.card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.25rem;
+		color: var(--color-text-muted);
 		flex-shrink: 0;
 	}
 
@@ -342,7 +347,7 @@
 		gap: 0.35rem;
 		margin-top: auto;
 		margin-left: auto;
-		font-weight: 600;
+		font-weight: 500;
 		/* 44px — межа дотику цього проєкту. Посилання коротке, тож без цього воно
 		   виходить 26px заввишки: попасти пальцем удвічі важче, ніж прочитати. */
 		min-height: 44px;

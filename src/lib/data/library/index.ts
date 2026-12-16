@@ -27,6 +27,7 @@ import { hedgehog_winter } from './hedgehog-winter';
 import { bat_indoors } from './bat-indoors';
 import { ungulate_entangled } from './ungulate-entangled';
 import { leveret_mowing } from './leveret-mowing';
+import type { IconName } from '#lib/components/ui/icons.ts';
 import type { ArticleGroup, LibraryArticle } from './types';
 
 export type { ArticleGroup, LibraryArticle, Localized } from './types';
@@ -114,18 +115,18 @@ export const GROUP_ORDER: readonly ArticleGroup[] = [
 	'any'
 ];
 
-/** Значок групи. Поруч із назвою в смузі переходів — щоб група впізнавалася оком. */
-export const GROUP_EMOJI: Record<ArticleGroup, string> = {
-	birds: '🐦',
-	hedgehogs: '🦔',
-	bats: '🦇',
-	mustelids: '🦡',
-	foxes: '🦊',
-	ungulates: '🦌',
-	hares: '🐇',
-	reptiles: '🐢',
-	marine: '🐬',
-	any: '📋'
+/** Значок групи з єдиного набору лінійних іконок. */
+export const GROUP_ICON: Record<ArticleGroup, IconName> = {
+	birds: 'bird',
+	hedgehogs: 'paw',
+	bats: 'feather',
+	mustelids: 'squirrel',
+	foxes: 'dog',
+	ungulates: 'footprints',
+	hares: 'rabbit',
+	reptiles: 'turtle',
+	marine: 'fish',
+	any: 'application'
 };
 
 /**

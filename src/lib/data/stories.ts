@@ -1,3 +1,4 @@
+import type { IconName } from '#lib/components/ui/icons.ts';
 import type { Localized } from './library/types';
 
 /**
@@ -95,6 +96,16 @@ export const STORIES: readonly RescueStory[] = [
 		body: []
 	}
 ];
+
+export const STORY_ICON: Record<string, IconName> = {
+	'owl-broken-wing': 'bird',
+	'beach-monkey': 'paw',
+	'marten-in-netting': 'squirrel',
+	'honey-buzzard': 'feather',
+	'hedgehog-family': 'heart',
+	'roe-calves-front': 'footprints',
+	'roe-deer-accident': 'trees'
+};
 
 export const findStory = (slug: string): RescueStory | undefined =>
 	STORIES.find((s) => s.slug === slug);

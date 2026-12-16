@@ -73,8 +73,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.75rem;
-		padding: 0.9rem 1.4rem;
-		border-radius: var(--radius-lg);
+		padding: 0.75rem 1.25rem;
+		border-radius: var(--radius-md);
 		/*
 		 * Власний колір кнопки — змінною, а не прямо в `background`.
 		 *
@@ -162,18 +162,14 @@
 	 * на власному тлі шапки.
 	 */
 	.hotline--quiet {
-		border-color: var(--beacon-red);
+		border-color: color-mix(in srgb, var(--btn-tint) 55%, var(--color-border));
 		background: transparent;
 		color: var(--color-text);
 	}
 
-	/* Назва лінії над номером набрана капітеллю з розрядкою — у референсі це
-	   найдрібніший рядок у всій шапці, і саме розрядка не дає йому злитися в
-	   пляму. */
 	.hotline__kind {
-		text-transform: uppercase;
-		letter-spacing: 0.07em;
-		font-weight: 700;
+		letter-spacing: 0.01em;
+		font-weight: 500;
 	}
 
 	.hotline__text {
@@ -184,6 +180,8 @@
 
 	.hotline__text strong {
 		font-size: 1.15em;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
 
